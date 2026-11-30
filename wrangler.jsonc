@@ -1,5 +1,1 @@
-{
-  "name": "rensvanminnebruggen",
-  "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
-}
+{ "name": "eigenwebsite", "compatibility_date": "2026-11-01", "assets": { "directory": "./", "not_found_handling": "404-page" } }
