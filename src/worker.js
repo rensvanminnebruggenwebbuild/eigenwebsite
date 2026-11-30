@@ -1,9 +1,9 @@
-// Website Rens Van Minnebruggen – formulier "Vraag mijn gratis ontwerp aan"
+// Website PraktijkWebDesign – formulier "Vraag mijn gratis ontwerp aan"
 // POST /api/aanvraag ontvangt het formulier (JSON) en mailt het via Cloudflare Email Service.
 // Al de rest komt uit de statische bestanden.
 
 const AAN = "rens.van.minnebruggen@gmail.com"; // moet geverifieerd zijn (Email Service > Destination addresses)
-const VAN = { email: "aanvraag@huisartsenpraktijkoudebaan.be", name: "Website Rens Van Minnebruggen" }; // domein moet onboarded zijn in Email Sending
+const VAN = { email: "aanvraag@huisartsenpraktijkoudebaan.be", name: "Website PraktijkWebDesign" }; // domein moet onboarded zijn in Email Sending
 
 // Volgorde van de velden in de mail
 const VELDEN = [
