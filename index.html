@@ -183,7 +183,7 @@
           <div class="field"><label for="f-disc">Discipline</label>
             <select id="f-disc" name="Discipline" required><option value="">Kies uw discipline</option><option>Huisarts</option><option>Tandarts</option><option>Psycholoog</option><option>Psychiater</option><option>Dermatoloog</option><option>Gynaecoloog</option><option>Oogarts</option><option>NKO-arts</option><option>Kinesitherapeut</option><option>Osteopaat</option><option>Diëtist</option><option>Ergotherapeut</option><option>Podoloog</option><option>Audioloog</option><option>Vroedvrouw</option><option>Zelfstandig verpleegkundige</option><option>Groepspraktijk (meerdere disciplines)</option><option>Andere</option></select>
             <span class="err">Kies uw discipline.</span></div>
-          <div class="field full"><label for="f-vb">Een website die u mooi vindt <span class="hint">Mag van een andere praktijk zijn, of van iets heel anders</span></label><input id="f-vb" name="Voorbeeldwebsite" type="url" inputmode="url" placeholder="https://" required><span class="err">Geef het adres van een website die u mooi vindt, beginnend met https://</span></div>
+          <div class="field full"><label for="f-vb">Een website die u mooi vindt <span class="hint">Optioneel. Mag van een andere praktijk zijn, of van iets heel anders</span></label><input id="f-vb" name="Voorbeeldwebsite" type="url" inputmode="url" placeholder="https://"></div>
         </div>
         <details class="more-details">
           <summary>Meer vertellen? Dan wordt het ontwerp nog persoonlijker (optioneel)</summary>
@@ -269,7 +269,7 @@
 const CONFIG = {
   email: "rens.van.minnebruggen@gmail.com",
   ondernemingsnummer: "",   // bv. "BE 0xxx.xxx.xxx"
-  formEndpoint: ""          // later: "/api/aanvraag" (Cloudflare Worker). Leeg = aanvraag via e-mailprogramma
+  formEndpoint: "/api/aanvraag" // Cloudflare Worker (src/worker.js) mailt de aanvraag. Leeg = aanvraag via e-mailprogramma
 };
 (function(){
   const $ = s => document.querySelector(s);
@@ -337,6 +337,8 @@ const CONFIG = {
     const fd = new FormData(form), data = {};
     for (const [k,v] of fd.entries()) {
       if (k === "website_hp") continue;
+      const el = form.elements[k];
+      if (el && el.type === "url" && String(v).trim() && !/^https?:\/\//i.test(String(v).trim())) { data[k] = "https://" + String(v).trim(); continue; }
       if (k === "Inhoud") { data[k] = data[k] ? data[k] + ", " + v : v; continue; }
       if (String(v).trim()) data[k] = String(v).trim();
     }

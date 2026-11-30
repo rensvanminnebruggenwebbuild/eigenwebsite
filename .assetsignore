@@ -1,2 +1,4 @@
 wrangler.jsonc
 _redirects.bak
+src
+.git

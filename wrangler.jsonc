@@ -1,1 +1,1 @@
-{ "name": "eigenwebsite", "compatibility_date": "2026-11-01", "assets": { "directory": "./", "not_found_handling": "404-page" } }
+{ "name": "eigenwebsite", "main": "src/worker.js", "compatibility_date": "2026-11-01", "assets": { "directory": "./", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] }, "send_email": [{ "name": "EMAIL" }] }
